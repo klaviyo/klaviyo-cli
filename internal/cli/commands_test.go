@@ -24,6 +24,9 @@ func TestMain(m *testing.M) {
 
 func runCommand(t *testing.T, args ...string) (string, error) {
 	t.Helper()
+	// Global flags persist in opts after Execute; reset them so a --jq or
+	// --dry-run here can't leak into tests that build commands directly.
+	t.Cleanup(func() { opts = globalOpts{} })
 	root := newRootCmd()
 	out := &bytes.Buffer{}
 	root.SetOut(out)

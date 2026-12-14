@@ -17,8 +17,9 @@ func newAPICmd() *cobra.Command {
 	var paginate bool
 
 	cmd := &cobra.Command{
-		Use:   "api [method] <path>",
-		Short: "Make an authenticated Klaviyo API request",
+		Annotations: dryRunSupported,
+		Use:         "api [method] <path>",
+		Short:       "Make an authenticated Klaviyo API request",
 		Long: `Make a raw request against any Klaviyo API endpoint. The method defaults
 to GET when only a path is given. Responses are pretty-printed JSON.
 
