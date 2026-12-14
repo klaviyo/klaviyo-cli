@@ -86,7 +86,7 @@ no stored account needed.`,
 	// from a constructor.
 	_ = root.RegisterFlagCompletionFunc("account", completeAccountNames)
 
-	root.AddCommand(newAuthCmd(), newAPICmd(), newConfigCmd(), newOpenCmd(), newVersionCmd())
+	root.AddCommand(newAuthCmd(), newAPICmd(), newConfigCmd(), newOpenCmd(), newDocsCmd(), newVersionCmd())
 	root.AddCommand(newSearchCmd())
 	root.AddCommand(newSchemaCmd())
 	addResourceCmds(root)
