@@ -28,6 +28,8 @@ type globalOpts struct {
 	revision string
 	jq       string
 	verbose  bool
+	dryRun   bool
+	yes      bool
 }
 
 var opts globalOpts
@@ -48,8 +50,9 @@ func Execute() error {
 
 func newRootCmd() *cobra.Command {
 	root := &cobra.Command{
-		Use:   "klaviyo",
-		Short: "Manage Klaviyo from the command line",
+		PersistentPreRunE: rejectUnsupportedDryRun,
+		Use:               "klaviyo",
+		Short:             "Manage Klaviyo from the command line",
 		Long: `The Klaviyo CLI wraps the Klaviyo API: authenticate once per account,
 then call any endpoint or resource command against it.
 
@@ -76,6 +79,8 @@ no stored account needed.`,
 	pf.StringVar(&opts.revision, "revision", "", "API revision header (default "+api.DefaultRevision+")")
 	pf.StringVar(&opts.jq, "jq", "", "filter the JSON response through a jq expression (built in, no jq install needed)")
 	pf.BoolVar(&opts.verbose, "verbose", false, "log each request, retry, and response's status and headers to stderr")
+	pf.BoolVar(&opts.dryRun, "dry-run", false, "print the request that would be sent, with the API key redacted, and send nothing")
+	pf.BoolVarP(&opts.yes, "yes", "y", false, "skip confirmation prompts; required for high-risk commands when stdin is not a terminal")
 
 	// Only errors on a programmer mistake (unknown flag name); never exit
 	// from a constructor.
@@ -149,11 +154,17 @@ func resolveKey() (string, error) {
 	return acct.APIKey, nil
 }
 
-// newClient builds an API client for the selected account.
+// newClient builds an API client for the selected account. Only --dry-run
+// tolerates a missing key: it falls back to a placeholder (and warns) since
+// nothing is sent.
 func newClient() (*api.Client, error) {
 	key, err := resolveKey()
 	if err != nil {
-		return nil, err
+		if !opts.dryRun {
+			return nil, err
+		}
+		fmt.Fprintf(os.Stderr, "Warning: no API key found (%v); using a placeholder key for the dry run.\n", err)
+		key = dryRunPlaceholderKey
 	}
 	c := api.NewClient(key, opts.revision, version)
 	if opts.verbose {
