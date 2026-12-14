@@ -1,0 +1,10 @@
+{
+  "metric_id": "Gn6Pa3",
+  "profile_id": "01HZ3V9K2QJ5T8W4N6R7B0CD1E",
+  "event_properties": {
+    "Email": "jordan.sample@example.com",
+    "Source": "klaviyo-cli",
+    "Occurred At": "{{now}}",
+    "$event_id": "{{event_id}}"
+  }
+}

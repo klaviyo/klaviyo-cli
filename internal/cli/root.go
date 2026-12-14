@@ -89,6 +89,7 @@ no stored account needed.`,
 	root.AddCommand(newAuthCmd(), newAPICmd(), newConfigCmd(), newOpenCmd(), newVersionCmd())
 	root.AddCommand(newSearchCmd())
 	addResourceCmds(root)
+	addLocalWebhookCmds(root)
 	return root
 }
 

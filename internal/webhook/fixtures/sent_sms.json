@@ -1,0 +1,19 @@
+{
+  "metric_id": "Sm5Kq2",
+  "profile_id": "01HZ3V9K2QJ5T8W4N6R7B0CD1E",
+  "event_properties": {
+    "From Number": "+15555550100",
+    "From Phone Region": "US",
+    "To Number": "+15555550123",
+    "To Phone Region": "US",
+    "Message Body": "Your order has shipped! Track it at https://example.com/track/1042",
+    "Message Type": "campaign",
+    "$event_id": "{{event_id}}",
+    "$extra": {
+      "Message ID": "SM{{hex}}",
+      "From State": "MA",
+      "From City": "BOSTON",
+      "From Country": "US"
+    }
+  }
+}
