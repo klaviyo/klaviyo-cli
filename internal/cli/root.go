@@ -87,6 +87,7 @@ no stored account needed.`,
 	_ = root.RegisterFlagCompletionFunc("account", completeAccountNames)
 
 	root.AddCommand(newAuthCmd(), newAPICmd(), newConfigCmd(), newOpenCmd(), newVersionCmd())
+	root.AddCommand(newSearchCmd())
 	addResourceCmds(root)
 	return root
 }
