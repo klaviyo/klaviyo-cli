@@ -76,10 +76,14 @@ func printResponse(cmd *cobra.Command, resp *api.Response) error {
 	var pretty bytes.Buffer
 	if json.Indent(&pretty, resp.Body, "", "  ") == nil {
 		out = pretty.Bytes()
+		if shouldRenderTable(w) {
+			// Valid JSON can't hold raw U+0000-U+001F, but encoding/json
+			// leaves DEL, C1 and bidi controls raw.
+			out = escapeTerminalJSON(out)
+		}
 	} else if shouldRenderTable(w) {
 		// Not valid JSON, going to a terminal: neutralize control bytes so
-		// a hostile response cannot inject escape sequences. (Valid JSON
-		// keeps control characters \u-escaped, so the pretty path is safe.)
+		// a hostile response cannot inject escape sequences.
 		out = []byte(sanitizeTerminal(string(out)))
 	}
 	if len(out) > 0 {
@@ -122,16 +126,21 @@ func applyJQ(w io.Writer, body []byte, expr string, toTerminal bool) error {
 		}
 		// json.Marshal HTML-escapes & < > (& etc.), which corrupts
 		// URLs like links.next when copied out of jq output; an encoder
-		// with SetEscapeHTML(false) emits them verbatim. Control characters
-		// stay \u-escaped either way, so terminal output remains safe.
+		// with SetEscapeHTML(false) emits them verbatim. U+0000-U+001F stay
+		// \u-escaped either way; DEL, C1 and bidi controls are escaped for
+		// terminals.
 		var buf bytes.Buffer
 		enc := json.NewEncoder(&buf)
 		enc.SetEscapeHTML(false)
 		if err := enc.Encode(v); err != nil {
 			return err
 		}
+		encoded := buf.Bytes()
+		if toTerminal {
+			encoded = escapeTerminalJSON(encoded)
+		}
 		// Encode appends the newline itself.
-		if _, err := w.Write(buf.Bytes()); err != nil {
+		if _, err := w.Write(encoded); err != nil {
 			return err
 		}
 	}
@@ -285,7 +294,11 @@ func sanitizeTerminal(s string) string {
 	var b strings.Builder
 	for _, r := range s {
 		if isUnsafeRune(r) {
-			fmt.Fprintf(&b, "\\x%02x", r)
+			if r > 0xff {
+				fmt.Fprintf(&b, "\\u%04x", r)
+			} else {
+				fmt.Fprintf(&b, "\\x%02x", r)
+			}
 			continue
 		}
 		b.WriteRune(r)
@@ -293,6 +306,44 @@ func sanitizeTerminal(s string) string {
 	return b.String()
 }
 
+// isUnsafeRune also covers bidirectional controls, which can visually
+// reorder text to disguise its content.
 func isUnsafeRune(r rune) bool {
-	return (r < 0x20 && r != '\t' && r != '\n') || r == 0x7f || (r >= 0x80 && r <= 0x9f)
+	switch {
+	case r < 0x20:
+		return r != '\t' && r != '\n'
+	case r == 0x7f, r >= 0x80 && r <= 0x9f:
+		return true
+	}
+	return isBidiControl(r)
+}
+
+// isBidiControl reports whether r is a bidirectional formatting control.
+func isBidiControl(r rune) bool {
+	return r == 0x061c || r == 0x200e || r == 0x200f ||
+		(r >= 0x202a && r <= 0x202e) || (r >= 0x2066 && r <= 0x2069)
+}
+
+// escapeTerminalJSON \u-escapes the unsafe runes encoding/json leaves raw
+// (DEL, C1 and bidi controls) in encoded JSON bound for a terminal. They can
+// only occur inside strings, so the result is still the same JSON value.
+func escapeTerminalJSON(b []byte) []byte {
+	if !bytes.ContainsFunc(b, isRawUnsafeJSONRune) {
+		return b
+	}
+	var out bytes.Buffer
+	for _, r := range string(b) {
+		if isRawUnsafeJSONRune(r) {
+			fmt.Fprintf(&out, "\\u%04x", r)
+			continue
+		}
+		out.WriteRune(r)
+	}
+	return out.Bytes()
+}
+
+// isRawUnsafeJSONRune reports whether r is unsafe for a terminal and can
+// appear unescaped in valid JSON, which rules out U+0000-U+001F.
+func isRawUnsafeJSONRune(r rune) bool {
+	return r >= 0x7f && isUnsafeRune(r)
 }
