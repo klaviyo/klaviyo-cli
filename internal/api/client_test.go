@@ -140,3 +140,35 @@ func TestVerboseLogsRequestAndResponse(t *testing.T) {
 		t.Errorf("scrubControl = %q", got)
 	}
 }
+
+func TestPrepareRequest(t *testing.T) {
+	c := newTestClient("https://example.test")
+	query := url.Values{"page[size]": {"5"}}
+	req, err := c.PrepareRequest(context.Background(), "POST", "api/lists/", query, []byte(`{}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if req.Method != "POST" || req.URL.String() != "https://example.test/api/lists/?page%5Bsize%5D=5" {
+		t.Errorf("request = %s %s", req.Method, req.URL)
+	}
+	want := map[string]string{
+		"Authorization": "Klaviyo-API-Key pk_test",
+		"revision":      "2026-07-15",
+		"Accept":        "application/vnd.api+json",
+		"Content-Type":  "application/vnd.api+json",
+		"User-Agent":    "klaviyo-cli/test",
+	}
+	for k, v := range want {
+		if got := req.Header.Get(k); got != v {
+			t.Errorf("header %s = %q, want %q", k, got, v)
+		}
+	}
+
+	req, err = c.PrepareRequest(context.Background(), "GET", "/api/lists/", nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ct := req.Header.Get("Content-Type"); ct != "" {
+		t.Errorf("Content-Type = %q on bodyless request, want none", ct)
+	}
+}
