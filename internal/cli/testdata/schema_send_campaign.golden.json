@@ -1,0 +1,40 @@
+{
+  "command": "campaigns send-campaign",
+  "op_id": "send_campaign",
+  "summary": "Send Campaign",
+  "method": "POST",
+  "path": "/api/campaign-send-jobs",
+  "revision": "2026-10-15",
+  "beta": false,
+  "scopes": [
+    "campaigns:write"
+  ],
+  "optional_scopes": [],
+  "rate_limits": {
+    "burst": "10/s",
+    "steady": "150/m"
+  },
+  "risk": "high",
+  "path_params": [],
+  "flags": [
+    {
+      "name": "fields-campaign-send-job",
+      "type": "string",
+      "required": false,
+      "description": "comma-separated attribute names to include in the response (one of: id, status)",
+      "enum": [
+        "id",
+        "status"
+      ]
+    },
+    {
+      "name": "data",
+      "short": "d",
+      "type": "string",
+      "required": true,
+      "description": "{{DATA_FLAG_HELP}}"
+    }
+  ],
+  "body_flags_complete": false,
+  "docs": "https://developers.klaviyo.com/en/v2026-10-15/reference/send_campaign"
+}
