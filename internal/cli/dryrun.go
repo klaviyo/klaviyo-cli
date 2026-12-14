@@ -53,6 +53,9 @@ func printDryRun(cmd *cobra.Command, client *api.Client, req requestSpec) error 
 	if err != nil {
 		return err
 	}
+	if req.Accept != "" {
+		httpReq.Header.Set("Accept", req.Accept)
+	}
 	headers := redactedHeaders(httpReq.Header)
 
 	tty := stdoutIsTTY()

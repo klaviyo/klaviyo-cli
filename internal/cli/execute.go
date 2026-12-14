@@ -17,6 +17,8 @@ type requestSpec struct {
 	Query    url.Values
 	Body     []byte
 	Paginate bool
+	// Accept overrides the Accept header, e.g. text/event-stream for streams.
+	Accept string
 }
 
 // executeRequest is the single path every command's request takes: preview it

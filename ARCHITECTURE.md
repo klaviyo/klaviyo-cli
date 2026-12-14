@@ -36,6 +36,7 @@ Key resolution precedence (`internal/cli/root.go`):
 - Retries: 429 always (honoring `Retry-After`, capped at 60s, context-aware), 5xx only for GET/HEAD, max 4 attempts with exponential backoff.
 - `KLAVIYO_API_URL` overrides the base URL for development and tests only; unsupported for normal use.
 - Server-supplied text rendered to a terminal (tables, `--jq` strings, non-JSON bodies) is sanitized against escape-sequence injection; piped output stays byte-faithful.
+- Streaming: `Client.Stream` (`internal/api/stream.go`, parser in `sse.go`) reads server-sent events on a separate HTTP client with no total timeout. It reconnects with 1s-30s jittered backoff (honoring `retry:` and `Retry-After`), resumes with `Last-Event-ID` (or a caller-supplied resume function), and drops repeated event IDs. Operations flagged `Stream` in the op tables (set by the generator from a `text/event-stream` response in the spec) print one JSON line per event.
 - Non-2xx responses are returned to the caller (not turned into Go errors) so commands can render the API's JSON:API error body.
 
 ## Generated resource commands
