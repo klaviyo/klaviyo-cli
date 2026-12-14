@@ -68,17 +68,16 @@ Examples:
 					return err
 				}
 			}
-			if paginate {
-				if method != "GET" {
-					return fmt.Errorf("--paginate requires a GET request, got %s", method)
-				}
-				return runPaginated(cmd, client, path, query)
+			if paginate && method != "GET" {
+				return fmt.Errorf("--paginate requires a GET request, got %s", method)
 			}
-			resp, err := client.Do(cmd.Context(), method, path, query, body)
-			if err != nil {
-				return err
-			}
-			return printResponse(cmd, resp)
+			return executeRequest(cmd, client, requestSpec{
+				Method:   method,
+				Path:     path,
+				Query:    query,
+				Body:     body,
+				Paginate: paginate,
+			})
 		},
 	}
 	cmd.Flags().StringArrayVarP(&data, "data", "d", nil, dataFlagHelp)
