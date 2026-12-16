@@ -1,0 +1,13 @@
+{
+  "metric_id": "Op3Zt8",
+  "profile_id": "01HZ3V9K2QJ5T8W4N6R7B0CD1E",
+  "event_properties": {
+    "Subject": "Welcome to Example Store",
+    "Campaign Name": "Welcome series",
+    "Inbox Provider": "Gmail",
+    "Email Domain": "example.com",
+    "machine_open": false,
+    "$event_id": "{{event_id}}",
+    "$message": "{{hex}}"
+  }
+}

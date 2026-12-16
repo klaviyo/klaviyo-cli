@@ -1,0 +1,13 @@
+{
+  "metric_id": "Bn2Hd5",
+  "profile_id": "01HZ3V9K2QJ5T8W4N6R7B0CD1E",
+  "event_properties": {
+    "Subject": "Your receipt from Example Store",
+    "Campaign Name": "Order receipts",
+    "Bounce Type": "hard",
+    "Bounce Reason": "550 5.1.1 The email account does not exist",
+    "Email Domain": "example.com",
+    "$event_id": "{{event_id}}",
+    "$message": "{{hex}}"
+  }
+}

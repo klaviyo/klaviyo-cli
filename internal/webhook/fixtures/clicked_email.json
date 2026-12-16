@@ -1,0 +1,13 @@
+{
+  "metric_id": "Cl9Vb6",
+  "profile_id": "01HZ3V9K2QJ5T8W4N6R7B0CD1E",
+  "event_properties": {
+    "Subject": "Summer sale starts now",
+    "Campaign Name": "Summer sale",
+    "URL": "https://example.com/products/summer-sale",
+    "Inbox Provider": "Gmail",
+    "Email Domain": "example.com",
+    "$event_id": "{{event_id}}",
+    "$message": "{{hex}}"
+  }
+}
