@@ -2,6 +2,8 @@ package cli
 
 import (
 	"bytes"
+	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -68,5 +70,28 @@ func TestTruncateIsRuneSafe(t *testing.T) {
 	}
 	if got := truncate("short", 10); got != "short" {
 		t.Errorf("truncate short = %q", got)
+	}
+}
+
+func TestSanitizeTerminalBidiControls(t *testing.T) {
+	for _, r := range []rune{0x202a, 0x202e, 0x2066, 0x2069, 0x200e, 0x200f, 0x061c} {
+		if got := sanitizeTerminal("a" + string(r) + "b"); strings.ContainsRune(got, r) {
+			t.Errorf("U+%04X not stripped: %q", r, got)
+		}
+	}
+}
+
+func TestJSONToTerminalEscapesControls(t *testing.T) {
+	for _, r := range []rune{0x202e, 0x9b, 0x7f} {
+		value := "safe" + string(r) + "evil"
+		in, _ := json.Marshal(map[string]string{"description": value})
+		got := string(escapeTerminalJSON(in))
+		if strings.ContainsRune(got, r) || !strings.Contains(got, fmt.Sprintf(`\u%04x`, r)) {
+			t.Errorf("U+%04X: escapeTerminalJSON = %q, want it escaped", r, got)
+		}
+		var v map[string]string
+		if err := json.Unmarshal([]byte(got), &v); err != nil || v["description"] != value {
+			t.Errorf("U+%04X: escaped JSON no longer decodes to the same value: %v %q", r, err, v["description"])
+		}
 	}
 }
