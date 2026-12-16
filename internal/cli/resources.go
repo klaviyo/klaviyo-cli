@@ -104,10 +104,11 @@ func newResourceOpCmd(op *opSpec) *cobra.Command {
 		use += fmt.Sprintf(" <%s>", p)
 	}
 	cmd := &cobra.Command{
-		Use:   use,
-		Short: op.Summary,
-		Long:  opLong(op),
-		Args:  cobra.MatchAll(cobra.ExactArgs(len(op.PathParams)), nonEmptyArgs(op.PathParams)),
+		Annotations: dryRunSupported,
+		Use:         use,
+		Short:       op.Summary,
+		Long:        opLong(op),
+		Args:        cobra.MatchAll(cobra.ExactArgs(len(op.PathParams)), nonEmptyArgs(op.PathParams)),
 	}
 
 	queryFlags := make([]*string, len(op.Query))
@@ -204,6 +205,9 @@ func opLong(op *opSpec) string {
 		b.WriteString("\n\n" + op.Description)
 	}
 	fmt.Fprintf(&b, "\n\nCalls %s %s.", op.Method, op.Path)
+	if note := riskHelp(riskForOp(op)); note != "" {
+		b.WriteString("\n\n" + note)
+	}
 	if op.OpID == "" {
 		return b.String()
 	}

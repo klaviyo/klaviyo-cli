@@ -19,9 +19,16 @@ type requestSpec struct {
 	Paginate bool
 }
 
-// executeRequest is the single path every command's request takes: send it
-// (following pagination when asked) and render the response.
+// executeRequest is the single path every command's request takes: preview it
+// for --dry-run, gate it on its risk tier, then send it (following
+// pagination when asked) and render the response.
 func executeRequest(cmd *cobra.Command, client *api.Client, req requestSpec) error {
+	if opts.dryRun {
+		return printDryRun(cmd, client, req)
+	}
+	if err := confirmRisk(cmd, req); err != nil {
+		return err
+	}
 	if req.Paginate {
 		return runPaginated(cmd, client, req.Path, req.Query)
 	}
