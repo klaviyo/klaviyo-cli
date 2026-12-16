@@ -55,6 +55,7 @@ type opSpec struct {
 	Body        []bodyFieldSpec
 	Paginated   bool
 	Beta        bool // beta API operation: lives under `klaviyo beta`, sends the beta revision
+	Stream      bool // server-sent events endpoint: runs through Client.Stream, no --paginate
 }
 
 // maxPages bounds --paginate as a runaway-loop backstop.
@@ -134,8 +135,10 @@ func newResourceOpCmd(op *opSpec) *cobra.Command {
 			}
 		}
 	}
-	var paginate bool
-	if op.Paginated {
+	var paginate, noReconnect bool
+	if op.Stream {
+		addStreamFlags(cmd, &noReconnect)
+	} else if op.Paginated {
 		cmd.Flags().BoolVar(&paginate, "paginate", false, "follow cursor pagination and merge all pages' data and included (meta is per-page and dropped)")
 	}
 
@@ -168,6 +171,16 @@ func newResourceOpCmd(op *opSpec) *cobra.Command {
 		// Beta APIs require a beta revision header; --revision still wins.
 		if op.Beta && opts.revision == "" {
 			client.Revision = api.DefaultBetaRevision
+		}
+		if op.Stream {
+			return runStream(cmd, client, streamRequest{
+				Op:          op,
+				Method:      op.Method,
+				Path:        path,
+				Query:       query,
+				Body:        body,
+				NoReconnect: noReconnect,
+			})
 		}
 		return executeRequest(cmd, client, requestSpec{
 			Op:       op,
