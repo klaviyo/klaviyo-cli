@@ -85,15 +85,14 @@ func (r *Response) OK() bool { return r.StatusCode >= 200 && r.StatusCode < 300 
 // only for idempotent methods (GET/HEAD). A non-2xx final response is
 // returned without error so callers can render the API's error body.
 func (c *Client) Do(ctx context.Context, method, path string, query url.Values, body []byte) (*Response, error) {
-	u, err := c.buildURL(path, query)
-	if err != nil {
-		return nil, err
-	}
-
 	var resp *Response
 	for attempt := 1; ; attempt++ {
-		c.logf("> %s %s (revision %s, attempt %d/%d)", method, u, c.Revision, attempt, maxAttempts)
-		resp, err = c.doOnce(ctx, method, u, body)
+		req, err := c.PrepareRequest(ctx, method, path, query, body)
+		if err != nil {
+			return nil, err
+		}
+		c.logf("> %s %s (revision %s, attempt %d/%d)", method, req.URL, c.Revision, attempt, maxAttempts)
+		resp, err = c.doOnce(req)
 		if err != nil {
 			return nil, err
 		}
@@ -184,7 +183,15 @@ func (c *Client) buildURL(path string, query url.Values) (string, error) {
 	return u.String(), nil
 }
 
-func (c *Client) doOnce(ctx context.Context, method, u string, body []byte) (*Response, error) {
+// PrepareRequest builds the exact HTTP request Do sends for one attempt:
+// URL, query, and the auth, revision, Accept, Content-Type (only with a
+// body), and User-Agent headers. It sends nothing, so callers can inspect
+// the request or reuse its headers.
+func (c *Client) PrepareRequest(ctx context.Context, method, path string, query url.Values, body []byte) (*http.Request, error) {
+	u, err := c.buildURL(path, query)
+	if err != nil {
+		return nil, err
+	}
 	req, err := http.NewRequestWithContext(ctx, method, u, bytes.NewReader(body))
 	if err != nil {
 		return nil, err
@@ -196,7 +203,10 @@ func (c *Client) doOnce(ctx context.Context, method, u string, body []byte) (*Re
 	if body != nil {
 		req.Header.Set("Content-Type", "application/vnd.api+json")
 	}
+	return req, nil
+}
 
+func (c *Client) doOnce(req *http.Request) (*Response, error) {
 	httpResp, err := c.http.Do(req)
 	if err != nil {
 		return nil, err

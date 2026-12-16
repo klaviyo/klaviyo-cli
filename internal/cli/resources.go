@@ -168,14 +168,14 @@ func newResourceOpCmd(op *opSpec) *cobra.Command {
 		if op.Beta && opts.revision == "" {
 			client.Revision = api.DefaultBetaRevision
 		}
-		if paginate {
-			return runPaginated(cmd, client, path, query)
-		}
-		resp, err := client.Do(cmd.Context(), op.Method, path, query, body)
-		if err != nil {
-			return err
-		}
-		return printResponse(cmd, resp)
+		return executeRequest(cmd, client, requestSpec{
+			Op:       op,
+			Method:   op.Method,
+			Path:     path,
+			Query:    query,
+			Body:     body,
+			Paginate: paginate,
+		})
 	}
 	return cmd
 }
