@@ -99,7 +99,7 @@ Core commands:
 | `klaviyo version` | Print the CLI version |
 
 <!-- klaviyo-cli-gen:commands:begin -->
-Resource commands cover every JSON operation in the Klaviyo API — one command per operation, 436 commands across 27 groups. Not covered (non-JSON request body): Create Agent Knowledge File (beta), Upload Image From File. Expand a group for its commands (run `klaviyo <group> <command> --help` for arguments and flags):
+Resource commands cover every JSON operation in the Klaviyo API — one command per operation, 435 commands across 27 groups. Not covered (non-JSON request body): Create Agent Knowledge File (beta), Upload Image From File. Expand a group for its commands (run `klaviyo <group> <command> --help` for arguments and flags):
 
 <details>
 <summary><strong><code>accounts</code></strong> — 2 commands</summary>
@@ -152,7 +152,7 @@ Resource commands cover every JSON operation in the Klaviyo API — one command 
 
 </details>
 <details>
-<summary><strong><code>campaigns</code></strong> — 60 commands</summary>
+<summary><strong><code>campaigns</code></strong> — 59 commands</summary>
 
 | Command | Description |
 | --- | --- |
@@ -207,7 +207,6 @@ Resource commands cover every JSON operation in the Klaviyo API — one command 
 | `klaviyo campaigns get-variations-for-campaign-message` | Get Variations for Campaign Message |
 | `klaviyo campaigns list` | Get Campaigns |
 | `klaviyo campaigns refresh-campaign-recipient-estimation` | Refresh Campaign Recipient Estimation |
-| `klaviyo campaigns schedule-campaign` | Schedule Campaign |
 | `klaviyo campaigns schedule-campaign-message` | Schedule Campaign Message |
 | `klaviyo campaigns send-campaign` | Send Campaign |
 | `klaviyo campaigns update` | Update Campaign |
@@ -727,7 +726,7 @@ Resource commands cover every JSON operation in the Klaviyo API — one command 
 
 </details>
 
-Beta API operations live under `klaviyo beta` — 142 commands across 10 groups, sending the beta revision header by default:
+Beta API operations live under `klaviyo beta` — 217 commands across 13 groups, sending the beta revision header by default:
 
 <details>
 <summary><strong><code>api-keys</code></strong> — 3 commands</summary>
@@ -763,48 +762,92 @@ Beta API operations live under `klaviyo beta` — 142 commands across 10 groups,
 
 </details>
 <details>
-<summary><strong><code>custom-objects</code></strong> — 31 commands</summary>
+<summary><strong><code>brands</code></strong> — 8 commands</summary>
 
 | Command | Description |
 | --- | --- |
+| `klaviyo beta brands create-brand-font` | Create Brand Font |
+| `klaviyo beta brands delete-brand-font` | Delete Brand Font |
+| `klaviyo beta brands get-brand-font` | Get Brand Font |
+| `klaviyo beta brands get-brand-fonts` | Get Brand Fonts |
+| `klaviyo beta brands get-brand-form-default` | Get Brand Form Default |
+| `klaviyo beta brands get-brand-form-defaults` | Get Brand Form Defaults |
+| `klaviyo beta brands update-brand-font` | Update Brand Font |
+| `klaviyo beta brands update-brand-form-default` | Update Brand Form Default |
+
+</details>
+<details>
+<summary><strong><code>custom-objects</code></strong> — 59 commands</summary>
+
+| Command | Description |
+| --- | --- |
+| `klaviyo beta custom-objects create-object-feed` | Create Object Feed |
+| `klaviyo beta custom-objects create-object-filter` | Create Object Filter |
 | `klaviyo beta custom-objects create-object-schema` | Create Object Schema |
 | `klaviyo beta custom-objects create-object-schema-relationship` | Create Object Schema Relationship |
+| `klaviyo beta custom-objects create-object-scoring-algorithm` | Create Object Scoring Algorithm |
+| `klaviyo beta custom-objects create-object-sort` | Create Object Sort |
 | `klaviyo beta custom-objects create-object-type` | Create Object Type |
+| `klaviyo beta custom-objects create-profile-record-set` | Create Profile Record Set |
 | `klaviyo beta custom-objects create-profile-schema-relationship` | Create Profile Schema Relationship |
+| `klaviyo beta custom-objects delete-object-feed` | Delete Object Feed |
+| `klaviyo beta custom-objects delete-object-filter` | Delete Object Filter |
 | `klaviyo beta custom-objects delete-object-schema-relationship` | Delete Object Schema Relationship |
+| `klaviyo beta custom-objects delete-object-scoring-algorithm` | Delete Object Scoring Algorithm |
+| `klaviyo beta custom-objects delete-object-sort` | Delete Object Sort |
 | `klaviyo beta custom-objects delete-object-type` | Delete Object Type |
+| `klaviyo beta custom-objects delete-profile-record-set` | Delete Profile Record Set |
 | `klaviyo beta custom-objects delete-profile-schema-relationship` | Delete Profile Schema Relationship |
 | `klaviyo beta custom-objects get-current-schema-for-object-type` | Get Current Schema for Object Type |
 | `klaviyo beta custom-objects get-current-schema-id-for-object-type` | Get Current Schema ID for Object Type |
 | `klaviyo beta custom-objects get-data-sources` | Get Data Sources |
 | `klaviyo beta custom-objects get-draft-schema-for-object-type` | Get Draft Schema for Object Type |
 | `klaviyo beta custom-objects get-draft-schema-id-for-object-type` | Get Draft Schema ID for Object Type |
+| `klaviyo beta custom-objects get-object-feed` | Get Object Feed |
+| `klaviyo beta custom-objects get-object-feeds` | Get Object Feeds |
+| `klaviyo beta custom-objects get-object-filter` | Get Object Filter |
+| `klaviyo beta custom-objects get-object-filters` | Get Object Filters |
 | `klaviyo beta custom-objects get-object-record` | Get Object Record |
 | `klaviyo beta custom-objects get-object-schema` | Get Object Schema |
 | `klaviyo beta custom-objects get-object-schema-relationships` | Get Object Schema Relationships |
+| `klaviyo beta custom-objects get-object-scoring-algorithm` | Get Object Scoring Algorithm |
+| `klaviyo beta custom-objects get-object-scoring-algorithms` | Get Object Scoring Algorithms |
+| `klaviyo beta custom-objects get-object-sort` | Get Object Sort |
+| `klaviyo beta custom-objects get-object-sorts` | Get Object Sorts |
 | `klaviyo beta custom-objects get-object-type` | Get Object Type |
 | `klaviyo beta custom-objects get-object-type-relationships` | Get Object Type Relationships |
 | `klaviyo beta custom-objects get-object-types` | Get Object Types |
+| `klaviyo beta custom-objects get-profile-ids-for-object-record` | Get Profile IDs for Object Record |
+| `klaviyo beta custom-objects get-profile-record-set` | Get Profile Record Set |
+| `klaviyo beta custom-objects get-profile-record-sets` | Get Profile Record Sets |
 | `klaviyo beta custom-objects get-profile-schema-relationships` | Get Profile Schema Relationships |
 | `klaviyo beta custom-objects get-profile-type-relationships` | Get Profile Type Relationships |
+| `klaviyo beta custom-objects get-record-ids-for-object-feed` | Get Record IDs for Object Feed |
 | `klaviyo beta custom-objects get-record-ids-for-object-type` | Get Record IDs for Object Type |
+| `klaviyo beta custom-objects get-records-for-object-feed` | Get Records for Object Feed |
 | `klaviyo beta custom-objects get-records-for-object-type` | Get Records for Object Type |
 | `klaviyo beta custom-objects get-schema-version-ids-for-object-type` | Get Schema Version IDs for Object Type |
 | `klaviyo beta custom-objects get-schema-versions-for-object-type` | Get Schema Versions for Object Type |
 | `klaviyo beta custom-objects get-source-mapping` | Get Source Mapping |
 | `klaviyo beta custom-objects get-source-mapping-for-object-schema` | Get Source Mapping for Object Schema |
 | `klaviyo beta custom-objects get-source-mapping-id-for-object-schema` | Get Source Mapping ID for Object Schema |
+| `klaviyo beta custom-objects update-object-feed` | Update Object Feed |
+| `klaviyo beta custom-objects update-object-filter` | Update Object Filter |
 | `klaviyo beta custom-objects update-object-schema` | Update Object Schema |
 | `klaviyo beta custom-objects update-object-schema-relationship` | Update Object Schema Relationship |
+| `klaviyo beta custom-objects update-object-scoring-algorithm` | Update Object Scoring Algorithm |
+| `klaviyo beta custom-objects update-object-sort` | Update Object Sort |
+| `klaviyo beta custom-objects update-profile-record-set` | Update Profile Record Set |
 | `klaviyo beta custom-objects update-profile-schema-relationship` | Update Profile Schema Relationship |
 | `klaviyo beta custom-objects update-source-mapping` | Update Source Mapping |
 
 </details>
 <details>
-<summary><strong><code>customer-agent</code></strong> — 42 commands</summary>
+<summary><strong><code>customer-agent</code></strong> — 43 commands</summary>
 
 | Command | Description |
 | --- | --- |
+| `klaviyo beta customer-agent create` | Create Customer Agent |
 | `klaviyo beta customer-agent create-agent-knowledge` | Create Agent Knowledge |
 | `klaviyo beta customer-agent create-agent-secret` | Create Agent Secret |
 | `klaviyo beta customer-agent create-agent-skill` | Create Agent Skill |
@@ -860,42 +903,48 @@ Beta API operations live under `klaviyo beta` — 142 commands across 10 groups,
 
 </details>
 <details>
-<summary><strong><code>folders</code></strong> — 11 commands</summary>
+<summary><strong><code>forms</code></strong> — 6 commands</summary>
 
 | Command | Description |
 | --- | --- |
-| `klaviyo beta folders create` | Create Folder |
-| `klaviyo beta folders delete` | Delete Folder |
-| `klaviyo beta folders get` | Get Folder |
-| `klaviyo beta folders get-child-ids-for-folder` | Get Child IDs for Folder |
-| `klaviyo beta folders get-children-for-folder` | Get Children for Folder |
-| `klaviyo beta folders get-parent-for-folder` | Get Parent for Folder |
-| `klaviyo beta folders get-parent-id-for-folder` | Get Parent ID for Folder |
-| `klaviyo beta folders list` | Get Folders |
-| `klaviyo beta folders update` | Update Folder |
-| `klaviyo beta folders update-children-for-folder` | Update Children for Folder |
-| `klaviyo beta folders update-parent-for-folder` | Update Parent for Folder |
+| `klaviyo beta forms create` | Create Form |
+| `klaviyo beta forms get` | Get Form |
+| `klaviyo beta forms list` | Get Forms |
+| `klaviyo beta forms publish-form` | Publish Form |
+| `klaviyo beta forms unpublish-form` | Unpublish Form |
+| `klaviyo beta forms update` | Update Form |
 
 </details>
 <details>
-<summary><strong><code>location-hub</code></strong> — 17 commands</summary>
+<summary><strong><code>location-hub</code></strong> — 28 commands</summary>
 
 | Command | Description |
 | --- | --- |
 | `klaviyo beta location-hub add-segments-to-location` | Add Segments to Location |
+| `klaviyo beta location-hub add-segments-to-location-live-event` | Add Segments to Location Live Event |
 | `klaviyo beta location-hub create-location` | Create Location |
+| `klaviyo beta location-hub create-location-bulk-create-job` | Create Location Bulk Create Job |
 | `klaviyo beta location-hub create-location-live-event` | Create Location Live Event |
 | `klaviyo beta location-hub delete-location` | Delete Location |
 | `klaviyo beta location-hub delete-location-live-event` | Delete Location Live Event |
+| `klaviyo beta location-hub get-import-error-ids-for-location-bulk-create-job` | Get Import Error IDs for Location Bulk Create Job |
+| `klaviyo beta location-hub get-import-errors-for-location-bulk-create-job` | Get Import Errors for Location Bulk Create Job |
 | `klaviyo beta location-hub get-location` | Get Location |
+| `klaviyo beta location-hub get-location-bulk-create-job` | Get Location Bulk Create Job |
+| `klaviyo beta location-hub get-location-bulk-create-jobs` | Get Location Bulk Create Jobs |
 | `klaviyo beta location-hub get-location-hub-setting` | Get Location Hub Setting |
+| `klaviyo beta location-hub get-location-ids-for-location-bulk-create-job` | Get Location IDs for Location Bulk Create Job |
 | `klaviyo beta location-hub get-location-live-event` | Get Location Live Event |
 | `klaviyo beta location-hub get-location-live-events` | Get Location Live Events |
 | `klaviyo beta location-hub get-locations` | Get Locations |
+| `klaviyo beta location-hub get-locations-for-location-bulk-create-job` | Get Locations for Location Bulk Create Job |
 | `klaviyo beta location-hub get-segment-ids-for-location` | Get Segment IDs for Location |
+| `klaviyo beta location-hub get-segment-ids-for-location-live-event` | Get Segment IDs for Location Live Event |
 | `klaviyo beta location-hub get-segments-for-location` | Get Segments for Location |
+| `klaviyo beta location-hub get-segments-for-location-live-event` | Get Segments for Location Live Event |
 | `klaviyo beta location-hub query-proximity-segment-definition` | Create Proximity Segment Definition |
 | `klaviyo beta location-hub remove-segments-from-location` | Remove Segments from Location |
+| `klaviyo beta location-hub remove-segments-from-location-live-event` | Remove Segments from Location Live Event |
 | `klaviyo beta location-hub update-location` | Update Location |
 | `klaviyo beta location-hub update-location-hub-setting` | Update Location Hub Setting |
 | `klaviyo beta location-hub update-location-live-event` | Update Location Live Event |
@@ -915,11 +964,13 @@ Beta API operations live under `klaviyo beta` — 142 commands across 10 groups,
 
 </details>
 <details>
-<summary><strong><code>reporting</code></strong> — 3 commands</summary>
+<summary><strong><code>reporting</code></strong> — 5 commands</summary>
 
 | Command | Description |
 | --- | --- |
 | `klaviyo beta reporting ask-analytics-question` | Ask Analytics Question |
+| `klaviyo beta reporting query-location-series` | Query Location Series |
+| `klaviyo beta reporting query-location-values` | Query Location Values |
 | `klaviyo beta reporting query-social-series` | Query Social Series |
 | `klaviyo beta reporting query-social-values` | Query Social Values |
 
@@ -939,6 +990,50 @@ Beta API operations live under `klaviyo beta` — 142 commands across 10 groups,
 | `klaviyo beta sending-domains get-managed-dns-record-change-job` | Get Managed Dns Record Change Job |
 | `klaviyo beta sending-domains get-managed-dns-record-list-job` | Get Managed Dns Record List Job |
 | `klaviyo beta sending-domains list` | Get Sending Domains |
+
+</details>
+<details>
+<summary><strong><code>service</code></strong> — 26 commands</summary>
+
+| Command | Description |
+| --- | --- |
+| `klaviyo beta service bulk-import-service-tickets` | Bulk Import Service Tickets |
+| `klaviyo beta service create-service-message` | Create Service Message |
+| `klaviyo beta service create-service-note` | Create Service Note |
+| `klaviyo beta service create-service-ticket` | Create Service Ticket |
+| `klaviyo beta service create-service-ticket-csat-response` | Create Service Ticket Csat Response |
+| `klaviyo beta service get-bulk-import-service-tickets-job` | Get Bulk Import Service Tickets Job |
+| `klaviyo beta service get-message-ids-for-service-ticket` | Get Message IDs for Service Ticket |
+| `klaviyo beta service get-messages-for-service-ticket` | Get Messages for Service Ticket |
+| `klaviyo beta service get-note-ids-for-service-ticket` | Get Note IDs for Service Ticket |
+| `klaviyo beta service get-notes-for-service-ticket` | Get Notes for Service Ticket |
+| `klaviyo beta service get-service-message` | Get Service Message |
+| `klaviyo beta service get-service-note` | Get Service Note |
+| `klaviyo beta service get-service-setting` | Get Service Setting |
+| `klaviyo beta service get-service-team` | Get Service Team |
+| `klaviyo beta service get-service-teams` | Get Service Teams |
+| `klaviyo beta service get-service-ticket` | Get Service Ticket |
+| `klaviyo beta service get-service-ticket-csat-response` | Get Service Ticket Csat Response |
+| `klaviyo beta service get-service-ticket-csat-survey` | Get Service Ticket Csat Survey |
+| `klaviyo beta service get-service-ticket-csat-surveys` | Get Service Ticket Csat Surveys |
+| `klaviyo beta service get-service-ticket-for-customer-agent-conversation` | Get Service Ticket for Customer Agent Conversation |
+| `klaviyo beta service get-service-ticket-id-for-customer-agent-conversation` | Get Service Ticket ID for Customer Agent Conversation |
+| `klaviyo beta service get-service-tickets` | Get Service Tickets |
+| `klaviyo beta service get-ticket-ids-for-service-team` | Get Ticket IDs for Service Team |
+| `klaviyo beta service get-tickets-for-service-team` | Get Tickets for Service Team |
+| `klaviyo beta service update-service-setting` | Update Service Setting |
+| `klaviyo beta service update-service-ticket` | Update Service Ticket |
+
+</details>
+<details>
+<summary><strong><code>social</code></strong> — 4 commands</summary>
+
+| Command | Description |
+| --- | --- |
+| `klaviyo beta social create-social-auto-reply` | Create Social Auto Reply |
+| `klaviyo beta social get-social-auto-replies` | Get Social Auto Replies |
+| `klaviyo beta social get-social-auto-reply` | Get Social Auto Reply |
+| `klaviyo beta social update-social-auto-reply-status` | Update Social Auto Reply Status |
 
 </details>
 <!-- klaviyo-cli-gen:commands:end -->
