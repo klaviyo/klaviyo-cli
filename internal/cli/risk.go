@@ -32,7 +32,6 @@ func (r riskTier) String() string {
 // DELETE) until added here. Beta twins match by their ID without "_beta".
 var highRiskOpIDs = map[string]bool{
 	"send_campaign":                    true,
-	"schedule_campaign":                true,
 	"schedule_campaign_message":        true,
 	"update_campaign_message_schedule": true,
 	"bulk_delete_catalog_categories":   true,
