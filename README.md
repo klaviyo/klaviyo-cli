@@ -726,8 +726,21 @@ Resource commands cover every JSON operation in the Klaviyo API — one command 
 
 </details>
 
-Beta API operations live under `klaviyo beta` — 217 commands across 13 groups, sending the beta revision header by default:
+Beta API operations live under `klaviyo beta` — 225 commands across 14 groups, sending the beta revision header by default:
 
+<details>
+<summary><strong><code>activity-logs</code></strong> — 6 commands</summary>
+
+| Command | Description |
+| --- | --- |
+| `klaviyo beta activity-logs get-api-log` | Get API Log |
+| `klaviyo beta activity-logs get-api-logs` | Get API Logs |
+| `klaviyo beta activity-logs get-application-for-api-log` | Get Application for API Log |
+| `klaviyo beta activity-logs get-application-id-for-api-log` | Get Application ID for API Log |
+| `klaviyo beta activity-logs query-api-log-series` | Query API Log Series |
+| `klaviyo beta activity-logs query-api-log-values` | Query API Log Values |
+
+</details>
 <details>
 <summary><strong><code>api-keys</code></strong> — 3 commands</summary>
 
@@ -739,7 +752,7 @@ Beta API operations live under `klaviyo beta` — 217 commands across 13 groups,
 
 </details>
 <details>
-<summary><strong><code>applications</code></strong> — 16 commands</summary>
+<summary><strong><code>applications</code></strong> — 18 commands</summary>
 
 | Command | Description |
 | --- | --- |
@@ -747,6 +760,8 @@ Beta API operations live under `klaviyo beta` — 217 commands across 13 groups,
 | `klaviyo beta applications delete` | Delete Application |
 | `klaviyo beta applications delete-application-install` | Delete Application Install |
 | `klaviyo beta applications get` | Get Application |
+| `klaviyo beta applications get-api-log-ids-for-application` | Get API Log IDs for Application |
+| `klaviyo beta applications get-api-logs-for-application` | Get API Logs for Application |
 | `klaviyo beta applications get-application-for-application-install` | Get Application for Application Install |
 | `klaviyo beta applications get-application-id-for-application-install` | Get Application ID for Application Install |
 | `klaviyo beta applications get-application-install` | Get Application Install |
